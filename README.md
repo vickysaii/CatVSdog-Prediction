@@ -1,32 +1,49 @@
-# Cat vs Dog Image Classifier
+# 🐱🐶 Cat vs Dog Image Classifier
 
-A model that looks at a photo and says whether it shows a cat or a dog.
-
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vickysaii/CatVSdog-Prediction/blob/main/Cats_Vs_Dogs.ipynb)
 
-## Data
-`cats_vs_dogs` from TensorFlow Datasets (downloaded automatically). 80% is used for training and 20% for testing.
+Show the model a photo and it says **cat** or **dog**. It is a hands-on introduction to **CNNs** (neural networks designed for images), built from scratch without a pre-trained model.
 
-## How it works
-- Images are resized to 128x128 and pixel values scaled to 0-1.
-- A convolutional neural network (CNN, a model built for images) with three convolution layers (32, 64, 128 filters), then a dense layer with dropout.
-- Trained for 5 rounds.
+---
 
-## Result
-About **82% accuracy** on the test data. Training accuracy reached 88%, so the model is starting to memorise the training images.
+## 🏆 Result
+**82% accuracy** on unseen photos.
 
-## Run it
-Open the Colab badge above and run all cells (a GPU runtime is much faster). To run locally:
+![Training and validation curves](docs/training.png)
 
+After about 3 rounds the test score levels off while the training score keeps rising: the model is starting to memorise the training photos.
+
+## 🧠 Model
+
+```mermaid
+flowchart LR
+    A[🖼️ 128x128 photo] --> B[Conv 32] --> C[Conv 64] --> D[Conv 128] --> E[Dense 128 + Dropout] --> F[🐱 or 🐶]
+```
+
+| Item | Detail |
+|---|---|
+| 📚 Data | `cats_vs_dogs` from TensorFlow Datasets (downloads automatically) |
+| ✂️ Split | 80% training, 20% testing |
+| 🔁 Training | 5 rounds, batches of 32 |
+
+## 🚀 Run it
+Click the Colab button and choose a GPU runtime, or:
 ```bash
 pip install tensorflow tensorflow-datasets matplotlib seaborn scikit-learn notebook
 jupyter notebook Cats_Vs_Dogs.ipynb
 ```
 
-## Ideas to improve
-Data augmentation (flipping and rotating images), or starting from a pre-trained model such as MobileNet.
+## 🔭 Ideas to improve
+- 🔄 Data augmentation (flip and rotate photos)
+- 🧱 Transfer learning with MobileNet or EfficientNet
 
+---
 
-## Author
+## 👨‍💻 Author
 
-Annarapu Virupaksh ([@vickysaii](https://github.com/vickysaii))
+**Annarapu Virupaksh (Vicky)**
+Generative AI · Agentic AI · Computer Vision
+GitHub: [@vickysaii](https://github.com/vickysaii)
+
+⭐ If this project helped you, give it a [star](https://github.com/vickysaii/CatVSdog-Prediction).
